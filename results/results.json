@@ -83,19 +83,19 @@
     "n_rows": 8666
   },
   "operational_replay": {
-    "replay_windows": 286,
+    "replay_windows": 460,
     "alerts_emitted": 0,
     "drift_events": 0,
-    "replay_failures": 177,
+    "replay_failures": 3,
     "latency_ms": {
-      "p50": 182.10783600000013,
-      "p95": 211.50811325009045,
-      "mean": 186.01484937411684
+      "p50": 237.34805649996815,
+      "p95": 281.8197557999951,
+      "mean": 242.13289181956813
     },
     "sample_alerts": []
   },
   "trl": {
     "level": 5,
-    "statement": "TRL5 \u2014 Relevant environment (USGS NWIS operational DV records, 2019\u20132024, four sites): multivariate QC/drift detector trained on primary sites, validated with temporal hold-out, leave-one-site-out, and independent external site 09380000; rolling replay reports latency and alert emissions. Evaluation uses weak labels (extreme multivariate residuals); USGS daily qualifiers were mostly approved-only in this extract \u2014 not ground-truth fault labels."
+    "statement": "Relevant environment (USGS NWIS operational DV records, 2019\u20132024, four sites): multivariate QC/drift detector trained on primary sites, validated with temporal hold-out, leave-one-site-out, and independent external site 09380000; rolling replay reports latency and alert emissions. Evaluation uses weak labels (extreme multivariate residuals); USGS daily qualifiers were mostly approved-only in this extract \u2014 not ground-truth fault labels."
   }
 }
