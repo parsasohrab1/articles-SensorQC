@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sensorqc"
 version = "0.1.0"
-description = "USGS NWIS water-quality sensor QC and drift alarms (TRL5 validation harness)"
+description = "USGS NWIS water-quality sensor QC and drift alarms (maturity level 5 validation harness)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -4,51 +4,83 @@
     "n_train": 5194,
     "n_test": 1300,
     "weak_label_metrics": {
-      "precision": 0.4,
-      "recall": 0.14634146341463414,
-      "f1": 0.21428571428571425,
-      "tp": 18,
-      "fp": 27,
-      "fn": 105,
-      "tn": 1150,
-      "alert_rate": 0.03461538461538462
+      "precision": 0.9411764705882353,
+      "recall": 0.13008130081300814,
+      "f1": 0.22857142857142856,
+      "tp": 16,
+      "fp": 1,
+      "fn": 107,
+      "tn": 1176,
+      "alert_rate": 0.013076923076923076
+    },
+    "baseline_metrics": {
+      "iso_plus_drift_union": {
+        "precision": 0.4,
+        "recall": 0.14634146341463414,
+        "f1": 0.21428571428571425,
+        "tp": 18,
+        "fp": 27,
+        "fn": 105,
+        "tn": 1150,
+        "alert_rate": 0.03461538461538462
+      },
+      "rolling_residual_drift_only": {
+        "precision": 0.07142857142857142,
+        "recall": 0.016260162601626018,
+        "f1": 0.026490066225165563,
+        "tp": 2,
+        "fp": 26,
+        "fn": 121,
+        "tn": 1151,
+        "alert_rate": 0.021538461538461538
+      },
+      "usgs_qualifier_flags": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 123,
+        "tn": 1177,
+        "alert_rate": 0.0
+      }
     },
     "qualifier_positive_rate": 0.0,
     "extreme_residual_positive_rate": 0.09461538461538462,
-    "alert_count_test": 45
+    "alert_count_test": 17
   },
   "leave_one_site_out": {
     "split": "leave_one_site_out",
     "sites": {
       "14211720": {
-        "precision": 0.9101123595505618,
-        "recall": 0.313953488372093,
-        "f1": 0.46685878962536026,
-        "tp": 81,
-        "fp": 8,
-        "fn": 177,
-        "tn": 1921,
-        "alert_rate": 0.04069501600365798
+        "precision": 0.9135802469135802,
+        "recall": 0.2868217054263566,
+        "f1": 0.4365781710914455,
+        "tp": 74,
+        "fp": 7,
+        "fn": 184,
+        "tn": 1922,
+        "alert_rate": 0.037037037037037035
       },
       "01651800": {
-        "precision": 0.6494464944649446,
-        "recall": 0.7619047619047619,
-        "f1": 0.7011952191235058,
-        "tp": 176,
+        "precision": 0.6507352941176471,
+        "recall": 0.7662337662337663,
+        "f1": 0.7037773359840954,
+        "tp": 177,
         "fp": 95,
-        "fn": 55,
+        "fn": 54,
         "tn": 1823,
-        "alert_rate": 0.12610516519311307
+        "alert_rate": 0.1265704979060028
       },
       "07374000": {
-        "precision": 0.2,
-        "recall": 0.10919540229885058,
-        "f1": 0.14126394052044614,
-        "tp": 19,
-        "fp": 76,
-        "fn": 155,
-        "tn": 1908,
-        "alert_rate": 0.04402224281742354
+        "precision": 0.8888888888888888,
+        "recall": 0.04597701149425287,
+        "f1": 0.08743169398907104,
+        "tp": 8,
+        "fp": 1,
+        "fn": 166,
+        "tn": 1983,
+        "alert_rate": 0.004170528266913809
       }
     }
   },
@@ -60,16 +92,16 @@
     "n_train": 6494,
     "n_test": 2172,
     "weak_label_metrics": {
-      "precision": 0.10526315789473684,
-      "recall": 0.02857142857142857,
-      "f1": 0.04494382022471909,
-      "tp": 2,
-      "fp": 17,
-      "fn": 68,
-      "tn": 2085,
-      "alert_rate": 0.008747697974217311
+      "precision": 1.0,
+      "recall": 0.014285714285714285,
+      "f1": 0.028169014084507043,
+      "tp": 1,
+      "fp": 0,
+      "fn": 69,
+      "tn": 2102,
+      "alert_rate": 0.00046040515653775324
     },
-    "alert_count_test": 19
+    "alert_count_test": 1
   },
   "data_summary": {
     "sites": [
@@ -88,13 +120,13 @@
     "drift_events": 0,
     "replay_failures": 3,
     "latency_ms": {
-      "p50": 237.34805649996815,
-      "p95": 281.8197557999951,
-      "mean": 242.13289181956813
+      "p50": 216.14556850022382,
+      "p95": 223.81078020036966,
+      "mean": 216.66061811955962
     },
     "sample_alerts": []
   },
-  "trl": {
+  "maturity": {
     "level": 5,
     "statement": "Relevant environment (USGS NWIS operational DV records, 2019\u20132024, four sites): multivariate QC/drift detector trained on primary sites, validated with temporal hold-out, leave-one-site-out, and independent external site 09380000; rolling replay reports latency and alert emissions. Evaluation uses weak labels (extreme multivariate residuals); USGS daily qualifiers were mostly approved-only in this extract \u2014 not ground-truth fault labels."
   }

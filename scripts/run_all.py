@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command TRL5 validation pipeline for SensorQC."""
+"""One-command maturity level 5 validation pipeline for SensorQC."""
 
 import json
 import sys
@@ -27,14 +27,14 @@ def main() -> int:
     export_alert_stream(panel)
     plot_site_timeseries(panel)
     metrics["operational_replay"] = operational
-    metrics["trl"] = {
+    metrics["maturity"] = {
         "level": 5,
         "statement": (
             "Relevant environment (USGS NWIS operational DV records, 2019–2024, four sites): "
             "multivariate QC/drift detector trained on primary sites, validated with temporal hold-out, "
             "leave-one-site-out, and independent external site 09380000; rolling replay reports latency "
-            "and alert emissions. Evaluation uses weak labels (extreme multivariate residuals); USGS daily qualifiers "
-            "were mostly approved-only in this extract — not ground-truth fault labels."
+            "and alert emissions. Evaluation uses weak labels (extreme multivariate residuals); USGS daily "
+            "qualifiers were mostly approved-only in this extract — not ground-truth fault labels."
         ),
     }
     write_results(metrics, RESULTS / "results.json")

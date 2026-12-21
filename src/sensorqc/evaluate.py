@@ -56,11 +56,21 @@ def evaluate_temporal_holdout(panel: pd.DataFrame) -> dict:
     weak_jump = flag_extreme_residuals(train, test).reindex(pred.index, fill_value=False)
     weak = weak_q | weak_jump
     m_q = _binary_metrics(weak.values, pred["qc_alert"].values)
+    m_union = _binary_metrics(
+        weak.values, (pred["iso_flag"] | pred["drift_flag"]).reindex(pred.index, fill_value=False).values
+    )
+    m_drift = _binary_metrics(weak.values, pred["drift_flag"].values)
+    m_qual = _binary_metrics(weak.values, weak_q.reindex(pred.index, fill_value=False).values)
     return {
         "split": "temporal_holdout_primary_sites",
         "n_train": int(len(train)),
         "n_test": int(len(test)),
         "weak_label_metrics": m_q,
+        "baseline_metrics": {
+            "iso_plus_drift_union": m_union,
+            "rolling_residual_drift_only": m_drift,
+            "usgs_qualifier_flags": m_qual,
+        },
         "qualifier_positive_rate": float(weak_q.mean()),
         "extreme_residual_positive_rate": float(weak_jump.mean()),
         "alert_count_test": int(pred["qc_alert"].sum()),

@@ -67,7 +67,8 @@ def predict_scores(bundle: QCModelBundle, df: pd.DataFrame) -> pd.DataFrame:
         drift = (z.abs() > Z_DRIFT_THRESHOLD).any(axis=1)
         drift_flags.append(drift)
     out["drift_flag"] = pd.concat(drift_flags).sort_index()
-    out["qc_alert"] = out["iso_flag"] | out["drift_flag"]
+    # Production QC alert: isolation-forest decision (drift is reported separately).
+    out["qc_alert"] = out["iso_flag"]
     return out
 
 
